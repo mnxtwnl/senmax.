@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SENMAX</title>
+<style>
+:root{--r:#e5222b;--bg:#0a0a0f;--c:#15151d;--bd:#2a2a38;--m:#9a9eb0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#3a0a10,var(--bg) 55%);color:#f1f1f5;font-family:system-ui,Roboto,sans-serif;padding-bottom:78px;min-height:100vh}
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#splash h1{letter-spacing:8px;margin:12px 0 0;color:var(--r);text-shadow:0 0 24px var(--r)}
+#splash p{color:var(--m);font-size:12px}
+header{text-align:center;padding:22px 16px 6px}
+header svg{width:64px;filter:drop-shadow(0 0 10px var(--r))}
+header h1{margin:4px 0 0;font-size:30px;letter-spacing:6px;color:var(--r);text-shadow:0 0 18px rgba(229,34,43,.6)}
+header p{margin:2px 0;color:var(--m);font-size:12px}
+main{padding:0 14px;max-width:640px;margin:auto}
+section{display:none}section.on{display:block}
+.card{background:linear-gradient(160deg,#1b1b26,var(--c));border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+h2{margin:0 0 8px;font-size:17px}
+.m{color:var(--m);font-size:13px;line-height:1.45}
+button,.b{background:linear-gradient(180deg,#f23a43,#b3121a);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:800;box-shadow:0 0 14px rgba(229,34,43,.4)}
+button.g{background:none;border:1px solid var(--bd);box-shadow:none;color:#fff}
+button:disabled{opacity:.4}
+.gm{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.gm:last-child{border:0}
+.st{font-size:12px;margin-top:2px}.ok{color:#3ddc84}.no{color:#ffb020}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:#0f0f16;color:#fff;font-size:15px;margin:4px 0}
+label.k{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px;line-height:1.4}
+label.k input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--r)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v{background:#0f0f16;border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.v b{display:block;font-size:28px;color:var(--r);text-shadow:0 0 10px rgba(229,34,43,.5)}
+.v span{font-size:12px;color:var(--m)}
+#hz{font-size:42px;font-weight:900;color:var(--r)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#101018;border-top:1px solid var(--bd);z-index:5}
+nav button{flex:1;background:none;box-shadow:none;border-radius:0;color:var(--m);font-size:11px;padding:10px 2px}
+nav button.on{color:var(--r);text-shadow:0 0 10px var(--r)}
+nav i{display:block;font-style:normal;font-size:20px}
+footer{text-align:center;color:var(--m);font-size:12px;padding:16px}
+</style></head><body>
+<div id="splash"><svg width="110" viewBox="0 0 100 100" fill="none" stroke="#e5222b" stroke-width="5"><circle cx="50" cy="50" r="30"/><path d="M50 6v26M50 68v26M6 50h26M68 50h26"/><circle cx="50" cy="50" r="4" fill="#fff" stroke="none"/></svg><h1>SENMAX</h1><p>Todo fue creado por MANUXIT</p></div>
+<header><svg viewBox="0 0 100 100" fill="none" stroke="#e5222b" stroke-width="5"><circle cx="50" cy="50" r="30"/><path d="M50 6v26M50 68v26M6 50h26M68 50h26"/><circle cx="50" cy="50" r="4" fill="#fff" stroke="none"/></svg><h1>SENMAX</h1><p>Tu centro de control para Free Fire</p></header>
+<main>
+<section id="inicio" class="on">
+ <div class="card"><h2>🎮 Jugar ahora</h2><div id="fav"></div></div>
+ <div class="card"><h2>📱 Tu pantalla</h2><div id="hz">--</div><p class="m" id="hzm">Mide los Hz máximos de tu teléfono.</p><button onclick="hz()">Medir Hz</button></div>
+ <div class="card"><h2>🔥 Antes de jugar</h2><p class="m">Revisa la pestaña Boost y genera tu sensibilidad en Sensi.</p></div>
+</section>
+<section id="juegos"><div class="card"><h2>Mis juegos</h2><div id="lista"></div></div>
+ <div class="card"><h2>➕ Añadir juego</h2><input id="gn" placeholder="Nombre del juego"><input id="gp" placeholder="Paquete (ej: com.activision.callofduty.shooter)"><p class="m">El paquete aparece en la dirección de Play Store, después de “id=”.</p><button onclick="add()">Añadir</button></div></section>
+<section id="sensi"><div class="card"><h2>🎯 Generador de sensibilidad</h2><p class="m">Punto de partida. Pruébalo en el campo de entrenamiento y ajusta de 2 en 2.</p>
+ <select id="gama"><option value="0">Gama alta</option><option value="-4" selected>Gama media</option><option value="-8">Gama baja</option></select>
+ <select id="est"><option value="7">Rápido y agresivo</option><option value="0" selected>Equilibrado</option><option value="-8">Preciso y estable</option></select><br><button onclick="sen()">Generar</button></div>
+ <div class="card" id="sr" style="display:none"><h2>Tus valores</h2><div class="gr" id="sg"></div><p class="m">Aplícalos en Free Fire: Ajustes &gt; Sensibilidad.</p></div>
+ <div class="card"><h2>Consejos</h2><p class="m">• Limpia la pantalla y usa protector liso.<br>• Usa 3 o 4 dedos y practica 10 minutos al día.<br>• Sube la sensibilidad de a poco para no perder control.</p></div></section>
+<section id="boost"><div class="card"><h2>🚀 Lista de rendimiento</h2><p class="m">Se guarda en tu teléfono.</p><div id="ck"></div></div>
+ <div class="card"><h2>ℹ️ Sobre los FPS</h2><p class="m">Ninguna app puede forzar al juego a 120 FPS. Activa los FPS altos en los gráficos del juego, pon tu pantalla en su máximo de Hz y mantén el teléfono fresco.</p></div></section>
+<section id="info"><div class="card"><h2>Acerca de SENMAX</h2><p class="m">Lanzador y guía de optimización para Free Fire y Free Fire MAX.</p><p><b>Todo fue creado por MANUXIT</b></p></div>
+ <div class="card"><button class="g" onclick="localStorage.clear();location.reload()">Borrar mis datos</button></div></section>
+</main><footer>Todo fue creado por MANUXIT</footer>
+<nav><button class="on" data-t="inicio"><i>🏠</i>Inicio</button><button data-t="juegos"><i>🎮</i>Juegos</button><button data-t="sensi"><i>🎯</i>Sensi</button><button data-t="boost"><i>🚀</i>Boost</button><button data-t="info"><i>ℹ️</i>Info</button></nav>
+<script>
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+setTimeout(function(){var s=document.getElementById('splash');s.style.opacity=0;setTimeout(function(){s.remove()},500)},1300);
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.t)});
+ document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});scrollTo(0,0)}});
+var fijos=[{n:'Free Fire',p:'com.dts.freefireth'},{n:'Free Fire MAX',p:'com.dts.freefiremax'}];
+function inst(p){try{return window.Android?Android.isInstalled(p):null}catch(e){return null}}
+function row(g,i,fx){var s=inst(g.p),h='<div class="gm"><div><b>'+esc(g.n)+'</b><div class="st '+(s?'ok':'no')+'">'+(s===null?'Abre desde la app SENMAX':s?'✔ Instalado':'No instalado')+'</div></div><span>';
+ h+=s===false?'<button onclick="Android.openStore(\''+esc(g.p)+'\')">Instalar</button>':'<button onclick="go(\''+esc(g.p)+'\')">Abrir</button>';
+ if(!fx)h+=' <button class="g" onclick="del('+i+')">✕</button>';return h+'</span></div>'}
+function go(p){try{if(!Android.launch(p))alert('El juego no está instalado.')}catch(e){alert('Instala el APK de SENMAX para abrir juegos.')}}
+function pinta(){document.getElementById('fav').innerHTML=fijos.map(function(g){return row(g,0,1)}).join('');
+ var ex=ld('juegos',[]);document.getElementById('lista').innerHTML=fijos.map(function(g){return row(g,0,1)}).join('')+ex.map(function(g,i){return row(g,i,0)}).join('')}
+function add(){var n=gn.value.trim(),p=gp.value.trim();if(!n||!/^[A-Za-z0-9_.]+$/.test(p))return;var e=ld('juegos',[]);e.push({n:n,p:p});sv('juegos',e);gn.value=gp.value='';pinta()}
+function del(i){var e=ld('juegos',[]);e.splice(i,1);sv('juegos',e);pinta()}
+document.addEventListener('visibilitychange',pinta);pinta();
+function sen(){var d=+gama.value+ +est.value,b=[['General',92],['Punto rojo',88],['Mira 2x',85],['Mira 4x',82],['AWM',68],['Mirar libre',80]];
+ sg.innerHTML=b.map(function(x){return '<div class="v"><b>'+Math.max(20,Math.min(100,x[1]+d))+'</b><span>'+x[0]+'</span></div>'}).join('');sr.style.display='block'}
+var T=['Pon la pantalla en su máximo de Hz: Ajustes > Pantalla.','En Free Fire: Gráficos > Fluido y la tasa de FPS más alta disponible.','Activa el Modo Juego del teléfono y añade Free Fire.','Desactiva el ahorro de batería.','Cierra las apps en segundo plano.','Quita la funda si se calienta.','No juegues con carga rápida conectada.','Baja un poco el brillo.','Deja al menos 5 GB de espacio libre.','Mantén el juego y Android actualizados.','Usa WiFi de 5 GHz o datos estables.','Reinicia el teléfono antes de jugar.'];
+function ck(){var e=ld('ck',{});document.getElementById('ck').innerHTML=T.map(function(t,i){return '<label class="k"><input type="checkbox" '+(e[i]?'checked':'')+' onchange="var o=ld(\'ck\',{});o['+i+']=this.checked;sv(\'ck\',o)"><span>'+t+'</span></label>'}).join('')}ck();
+function hz(){var n=0,t0=0,f0;hzm.textContent='Midiendo…';f0=function f(t){if(!t0)t0=t;n++;if(t-t0<1000)return requestAnimationFrame(f0);
+ var h=n*1000/(t-t0),c=[60,72,90,120,144,165],b=c[0];c.forEach(function(x){if(Math.abs(x-h)<Math.abs(b-h))b=x});
+ document.getElementById('hz').textContent=b+' Hz';hzm.textContent=b>=90?'Tu pantalla soporta FPS altos. Actívalo en Ajustes > Pantalla.':'Tu pantalla trabaja a 60 Hz en esta medición.'};requestAnimationFrame(f0)}
+</script></body></html>
